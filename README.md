@@ -60,7 +60,7 @@ All in `src/data/business.ts` unless noted. Empty = hidden/disabled in the UI.
 - [ ] **Actual inventory / services** — replace the proposed items in `src/data/catalogue.ts`, then set `sampleCatalogue: false`.
 - [ ] Confirm which brands/models they actually serve (`src/data/vehicles.ts`) and whether cars are in scope.
 - [ ] Instagram (optional), any verified fitment lists (only then may the UI say "fits").
-- [ ] Git remote — the repo is initialised locally with no remote; add one when the repo URL is ready.
+- [x] Git remote — https://github.com/Shivamborn2shine/Auto_Service (branch `main`).
 
 ## Next milestones (out of scope for this build)
 - QR analytics (per-QR scans → visits → quotes → reviews).
