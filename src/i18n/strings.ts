@@ -7,6 +7,8 @@ const en = {
   not_found: 'Wrong turn. This road doesn’t exist.', go_home: 'Back to the garage',
   sample: 'Sample', sample_note: 'Sample catalogue — the shop will confirm what’s in stock.', price_enquiry: 'Price on enquiry',
   fit_note: 'Ask the shop to confirm fit for your vehicle.',
+  // review prompt
+  rp_ready: 'Ready…', rp_go: 'Lights out · Go!', rp_eyebrow: 'Pit stop · 60 seconds', rp_title: 'How was your ride with us?', rp_sub: 'Tell other riders in Doon how it went — the good and the not-so-good. Honest beats perfect.', rp_how: 'How it works', rp_p1: 'About a minute', rp_p2: 'Your own words', rp_p3: 'You pick the stars', rp_cta: 'Start my review', rp_later: 'Maybe later',
   // intro
   ignite: 'Ignite your ride', replay: 'Replay intro', sound_on: 'Sound on', sound_off: 'Sound off', tap_skip: 'Tap anywhere to skip',
   // home
@@ -58,6 +60,7 @@ const hi: Dict = {
   lang_label: 'भाषा', skip: 'स्किप', back: 'पीछे', close: 'बंद करें', powered: 'द्वारा संचालित', get_onescan: 'अपनी दुकान के लिए OneScan360 लें', privacy: 'प्राइवेसी',
   not_found: 'ग़लत मोड़। यह रास्ता मौजूद नहीं है।', go_home: 'गैराज पर वापस',
   sample: 'सैंपल', sample_note: 'सैंपल कैटलॉग — स्टॉक की पुष्टि दुकान करेगी।', price_enquiry: 'दाम पूछें', fit_note: 'अपने वाहन पर फ़िट होगा या नहीं, दुकान से पुष्टि करें।',
+  rp_ready: 'तैयार…', rp_go: 'लाइट्स आउट · चलो!', rp_eyebrow: 'पिट स्टॉप · 60 सेकंड', rp_title: 'हमारे साथ आपकी राइड कैसी रही?', rp_sub: 'दून के दूसरे राइडर्स को बताएँ कैसा रहा — अच्छा भी, कमी भी। सच्चाई सबसे बढ़िया है।', rp_how: 'कैसे काम करता है', rp_p1: 'लगभग एक मिनट', rp_p2: 'आपके अपने शब्द', rp_p3: 'स्टार आप चुनेंगे', rp_cta: 'मेरा रिव्यू शुरू करें', rp_later: 'बाद में',
   ignite: 'अपनी राइड स्टार्ट करें', replay: 'इंट्रो दोबारा देखें', sound_on: 'आवाज़ चालू', sound_off: 'आवाज़ बंद', tap_skip: 'स्किप करने के लिए कहीं भी टैप करें',
   hero_eyebrow: 'गांधी रोड · तहसील चौक · देहरादून', hero_cta_build: 'अपनी राइड बनाएँ', hero_cta_garage: 'मेरा गैराज खोलें',
   quick_title: 'आपका डिजिटल गैराज', q_garage: 'मेरा गैराज', q_garage_d: 'बाइक चुनें, आइडिया देखें', q_build: 'राइड बनाएँ', q_build_d: 'सीट, लाइट, गार्ड आज़माएँ', q_quote: 'कोटेशन लें', q_quote_d: 'WhatsApp पर लिस्ट भेजें', q_review: 'रिव्यू दें', q_review_d: 'लगभग एक मिनट',
@@ -96,6 +99,7 @@ const hinglish: Dict = {
   nav_products: 'Products', nav_visit: 'Visit', nav_garage: 'Mera Garage',
   not_found: 'Galat mod. Ye raasta exist nahi karta.', go_home: 'Garage pe wapas',
   sample_note: 'Sample catalogue — stock shop confirm karegi.', price_enquiry: 'Price poochho', fit_note: 'Apni gaadi pe fit hoga ya nahi, shop se confirm karo.',
+  rp_ready: 'Ready…', rp_go: 'Lights out · Chalo!', rp_title: 'Humare saath ride kaisi rahi?', rp_sub: 'Doon ke dusre riders ko batao kaisa raha — achha bhi, kami bhi. Honest best hai.', rp_p1: 'Bas ek minute', rp_p2: 'Apne words mein', rp_p3: 'Stars aap chunoge', rp_cta: 'Review shuru karo', rp_later: 'Baad mein',
   ignite: 'Ride start karo', tap_skip: 'Skip karne ke liye kahin bhi tap karo',
   hero_cta_build: 'Apni ride banao', hero_cta_garage: 'Mera garage kholo',
   quick_title: 'Aapka digital garage', q_garage: 'Mera Garage', q_garage_d: 'Bike chuno, ideas dekho', q_build: 'Ride Banao', q_build_d: 'Seat, light, guard try karo', q_quote: 'Quote lo', q_quote_d: 'WhatsApp pe list bhejo', q_review: 'Review do', q_review_d: 'Bas ek minute',

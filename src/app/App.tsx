@@ -4,6 +4,7 @@ import { AnimatePresence } from 'framer-motion';
 import { Header, BottomNav, Footer } from '../components/Shell';
 import { GoogleHandoff } from '../components/GoogleHandoff';
 import Intro from '../features/Intro';
+import { ReviewPrompt } from '../components/ReviewPrompt';
 import Home from '../features/Home';
 import { session } from '../lib/storage';
 import { useI18n } from '../i18n/I18n';
@@ -37,7 +38,13 @@ export default function App() {
   useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
   useEffect(() => { if (new URLSearchParams(loc.search).has('intro')) setIntro(true); }, [loc.search]);
   const focus = FOCUS.includes(loc.pathname);
-  const done = useCallback(() => { session.set('intro', '1'); setIntro(false); }, []);
+  const [prompt, setPrompt] = useState(false);
+  const done = useCallback(() => {
+    session.set('intro', '1'); setIntro(false);
+    // invite a review once per session, a beat after the intro hands over to the homepage
+    if (!session.get('prompt')) setTimeout(() => { if (location.pathname === '/') setPrompt(true); }, 650);
+  }, []);
+  const closePrompt = useCallback(() => { session.set('prompt', '1'); setPrompt(false); }, []);
 
   return (
     <div className="min-h-dvh">
@@ -61,6 +68,7 @@ export default function App() {
       </main>
       {!focus && <Footer />}
       {!focus && <BottomNav />}
+      <AnimatePresence>{prompt && !intro && <ReviewPrompt onClose={closePrompt} />}</AnimatePresence>
       <GoogleHandoff />
     </div>
   );
