@@ -1,7 +1,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ExternalLink, Map, X } from 'lucide-react';
-import { handoffStore, hasDirectReview, launchGoogleMaps, openGoogleSearchReview } from '../lib/googleReview';
+import { handoffStore, hasDirectReview, launchGoogleMaps, openGoogleSearchReview, platform } from '../lib/googleReview';
 import { useI18n } from '../i18n/I18n';
 
 const GoogleG = () => (
@@ -18,7 +18,8 @@ export function GoogleHandoff() {
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k);
   }, [st.open]);
   const direct = hasDirectReview();
-  const steps = direct ? [t('gh_s1'), t('gh_s2'), t('gh_s3')] : [t('gh_s1_search'), t('gh_s2_search'), t('gh_s3')]; // Google Search path
+  const steps = platform() === 'android' ? [t('gh_app1'), t('gh_s2_search'), t('gh_s3')] // Google app on Android
+    : direct ? [t('gh_s1'), t('gh_s2'), t('gh_s3')] : [t('gh_s1_search'), t('gh_s2_search'), t('gh_s3')];
 
   return (
     <AnimatePresence>

@@ -40,10 +40,22 @@ export function launchGoogleMaps(): Platform {
 }
 export const openReviewInBrowser = () => window.open(webTarget(), '_blank', 'noopener,noreferrer');
 
-/** Google Search target: the direct review box when we have a Place ID, else a plain Google search. */
+/** Browser target: Google's direct review box when we have a Place ID, else a plain Google search. */
 export const searchTarget = () => googleReviewUrl() || business.googleSearchUrl;
-/** Opens Google Search's review box in a new tab (same tab if pop-ups are blocked). Call from a tap. */
+
+/**
+ * Android: open the shop in the Google app (package com.google.android.googlequicksearchbox), where
+ * people are almost always signed in; it shows the shop card with "Write a review". If the Google app
+ * isn't installed, Chrome follows the fallback to Google's review box in the browser.
+ * iOS has no documented way for a web page to open a link inside the Google app, so iPhones use the
+ * browser review box, with the Maps app as the backup button.
+ */
+export const googleAppIntent = () =>
+  `intent://${business.googleSearchUrl.replace(/^https:\/\//, '')}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;S.browser_fallback_url=${encodeURIComponent(searchTarget())};end`;
+
+/** Opens Google for the review: the Google app on Android, Google's review box in a new tab elsewhere. Call from a tap. */
 export function openGoogleSearchReview() {
+  if (platform() === 'android') { window.location.href = googleAppIntent(); return; }
   const url = searchTarget();
   const w = window.open(url, '_blank');
   if (w) { try { w.opener = null; } catch { /* cross-origin */ } } else window.location.href = url;

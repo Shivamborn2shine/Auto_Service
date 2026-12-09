@@ -44,10 +44,14 @@ Build Your Ride configurator + wishlist, quote list, gallery / before-after slid
 - Sample catalogue, gallery placeholders and the illustrated bike are clearly labelled.
 
 ### Google review handoff
-Copies the review synchronously and opens **Google Search's review box** for the listing first (most riders are signed in to Google in their browser), with the Google Maps app as a one-tap backup in the guide sheet (CID link; Android
-intent with the write-review page as web fallback, iOS `comgooglemapsurl://`), and shows a 3-step paste
-guide. Place ID `ChIJQ1pjh4wpCTkRFH5eRFidp7k`, CID `13377834220557073940` (verified profile).
-If `placeId` is ever cleared, it falls back to an address-qualified Maps search with a matching guide.
+One tap copies the review and opens Google, where people are usually signed in:
+- **Android:** opens the shop in the **Google app** (intent to `com.google.android.googlequicksearchbox`);
+  if the app isn't installed, Chrome falls back to Google's write-review box in the browser.
+- **iPhone / desktop:** Google's write-review box (`search.google.com/local/writereview?placeid=…`) in a new
+  tab. iOS has no documented way for a web page to open a link inside the Google app.
+- The guide sheet always offers the **Google Maps app** as a backup (Android intent / iOS `comgooglemapsurl://`).
+
+Place ID `ChIJQ1pjh4wpCTkRFH5eRFidp7k`, CID `13377834220557073940` (verified profile).
 
 ## ✅ Owner data checklist (pending)
 

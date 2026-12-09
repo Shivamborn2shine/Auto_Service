@@ -5,7 +5,7 @@ import { categories, items, itemById } from '../src/data/catalogue';
 import { PARTS, SHOWCASE, STOCK, buildItems, isValidBuild } from '../src/data/build';
 import { ALL_CHIPS, BAD } from '../src/data/reviewChips';
 import { business, googleReviewUrl } from '../src/data/business';
-import { androidIntent, iosAppUrl, hasDirectReview, searchTarget } from '../src/lib/googleReview';
+import { androidIntent, googleAppIntent, iosAppUrl, hasDirectReview, searchTarget } from '../src/lib/googleReview';
 import { dict, enDict } from '../src/i18n/strings';
 
 const base: ReviewInput = { vehicle: '', cats: [], mood: null, good: [], bad: [], highlights: [], note: '', lang: 'en', length: 'short' };
@@ -100,6 +100,12 @@ describe('google review handoff', () => {
     // Google Search's review box is the primary path (most riders are signed in there)
     expect(searchTarget()).toBe(googleReviewUrl());
     expect(new URL(searchTarget()).hostname).toBe('search.google.com');
+    // Android: the Google app, falling back to the browser review box
+    const g = googleAppIntent();
+    expect(g.startsWith('intent://www.google.com/search?q=Doon%20Auto%20Service%20Gandhi%20Road%20Dehradun#Intent;scheme=https;')).toBe(true);
+    expect(g).toContain('package=com.google.android.googlequicksearchbox');
+    expect(g).toContain(`S.browser_fallback_url=${encodeURIComponent(googleReviewUrl())}`);
+    expect(g.endsWith(';end')).toBe(true);
   });
 });
 
