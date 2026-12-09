@@ -5,7 +5,7 @@ import { categories, items, itemById } from '../src/data/catalogue';
 import { PARTS, SHOWCASE, STOCK, buildItems, isValidBuild } from '../src/data/build';
 import { ALL_CHIPS, BAD } from '../src/data/reviewChips';
 import { business, googleReviewUrl } from '../src/data/business';
-import { androidIntent, iosAppUrl, hasDirectReview } from '../src/lib/googleReview';
+import { androidIntent, iosAppUrl, hasDirectReview, searchTarget } from '../src/lib/googleReview';
 import { dict, enDict } from '../src/i18n/strings';
 
 const base: ReviewInput = { vehicle: '', cats: [], mood: null, good: [], bad: [], highlights: [], note: '', lang: 'en', length: 'short' };
@@ -97,6 +97,9 @@ describe('google review handoff', () => {
     expect(a.endsWith(';end')).toBe(true);
     expect(iosAppUrl()).toBe('comgooglemapsurl://www.google.com/maps?cid=13377834220557073940');
     expect(business.directionsUrl).toContain('destination_place_id=ChIJQ1pjh4wpCTkRFH5eRFidp7k');
+    // Google Search's review box is the primary path (most riders are signed in there)
+    expect(searchTarget()).toBe(googleReviewUrl());
+    expect(new URL(searchTarget()).hostname).toBe('search.google.com');
   });
 });
 

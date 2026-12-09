@@ -24,7 +24,10 @@ export const business = {
   mapsPlaceUrl: `https://www.google.com/maps?cid=${CID}`,
   mapsSearchUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(QUERY)}&query_place_id=${PLACE_ID}`,
   directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(QUERY)}&destination_place_id=${PLACE_ID}`,
-  mapEmbedUrl: `https://www.google.com/maps?q=${encodeURIComponent(QUERY)}&output=embed`,
+  /** Plain Google Search for the shop — shows the knowledge panel with "Write a review". */
+  googleSearchUrl: `https://www.google.com/search?q=${encodeURIComponent(`${NAME} Gandhi Road Dehradun`)}`,
+  /** Embed pinned to the exact listing (CID), not a text search that also shows similar shops. */
+  mapEmbedUrl: `https://maps.google.com/maps?cid=${CID}&z=16&output=embed`,
   phone: '+918445114082', // confirmed by the user, Dec 2026
   whatsapp: '918445114082', // same number — assumed to be on WhatsApp
   hours: '', // e.g. 'Mon–Sat 10:00–20:00' — hidden until confirmed

@@ -77,17 +77,23 @@ export default function Home() {
         </div>
       </section>
 
-      {/* VISIT */}
+      {/* VISIT — map + directions */}
       <section className="mx-auto max-w-5xl px-4 pb-12 pt-9">
-        <div className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex gap-3">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-graphite text-orange"><MapPin className="h-5 w-5" /></span>
-            <div>
-              <h2 className="h-display text-[22px] italic leading-none">{t('visit_title')}</h2>
-              <p className="mt-1 text-sm text-silver/80">{lang === 'hi' ? business.addressHi : business.address}</p>
-            </div>
+        <div className="card overflow-hidden">
+          <div className="relative aspect-[16/10] w-full bg-graphite sm:aspect-[16/7]">
+            <iframe title={t('visit_title')} src={business.mapEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade"
+              className="absolute inset-0 h-full w-full border-0" style={{ filter: 'invert(.9) hue-rotate(180deg) saturate(.6) brightness(.95)' }} />
           </div>
-          <a href={business.directionsUrl} target="_blank" rel="noopener noreferrer" className="btn-orange shrink-0"><Navigation className="h-4 w-4" />{t('directions')}</a>
+          <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex gap-3">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-graphite text-orange"><MapPin className="h-5 w-5" /></span>
+              <div>
+                <h2 className="h-display text-[22px] italic leading-none">{t('visit_title')}</h2>
+                <p className="mt-1 text-sm text-silver/80">{lang === 'hi' ? business.addressHi : business.address}</p>
+              </div>
+            </div>
+            <a href={business.directionsUrl} target="_blank" rel="noopener noreferrer" className="btn-orange shrink-0"><Navigation className="h-4 w-4" />{t('directions')}</a>
+          </div>
         </div>
       </section>
     </div>

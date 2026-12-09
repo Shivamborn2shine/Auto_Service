@@ -50,8 +50,8 @@ const en = {
   copy_open: 'Copy & open Google', copy: 'Copy', copied: 'Copied!', copy_fail: 'Couldn’t copy automatically — select the text and copy it.', stars_note: 'You choose the star rating yourself on Google.',
   ai_badge: 'AI polished', smart_badge: 'Smart draft', len_short: 'Short', len_detailed: 'Detailed',
   // google handoff
-  gh_copied: 'Review copied ✓', gh_opening: 'Opening Google Maps…', gh_not_copied: 'Couldn’t copy automatically — long-press the review below and copy it.',
-  gh_s1: 'Google Maps opens Doon Auto Service', gh_s1_search: 'Tap Doon Auto Service in the results', gh_s2: 'Tap the stars under “Rate and review”', gh_s2_search: 'Open Reviews → Write a review', gh_s3: 'Long-press the text box → Paste → Post', gh_again: 'Open Google Maps', gh_web: 'Open in browser',
+  gh_copied: 'Review copied ✓', gh_opening: 'Opening Google…', gh_not_copied: 'Couldn’t copy automatically — long-press the review below and copy it.',
+  gh_s1: 'Google opens the review box for Doon Auto Service', gh_s1_search: 'Tap Doon Auto Service in the Google results', gh_s2: 'Tap the stars to pick your rating', gh_s2_search: 'Tap “Write a review”, then the stars', gh_s3: 'Long-press the text box → Paste → Post', gh_again: 'Open Google again', gh_web: 'Open in browser', gh_maps: 'Use the Google Maps app instead', gh_login_hint: 'Asked to sign in? The Maps app is usually already signed in.',
   // privacy
   privacy_title: 'Privacy', privacy_body: 'This site keeps your vehicle, quote list and wishlist only on your device. Nothing is sent to the shop until you send a WhatsApp message yourself. If you use the review assistant, your selections are sent to our server to draft text and are not stored.',
 };
@@ -95,8 +95,8 @@ const hi: Dict = {
   generating: 'शब्द तैयार हो रहे हैं…', regenerate: 'नया वर्ज़न', your_review: 'आपका रिव्यू', edit: 'बदलें', done: 'हो गया',
   copy_open: 'कॉपी करें और Google खोलें', copy: 'कॉपी', copied: 'कॉपी हो गया!', copy_fail: 'अपने-आप कॉपी नहीं हुआ — टेक्स्ट चुनकर कॉपी करें।', stars_note: 'स्टार रेटिंग आप Google पर खुद चुनेंगे।',
   ai_badge: 'AI से निखारा', smart_badge: 'स्मार्ट ड्राफ़्ट', len_short: 'छोटा', len_detailed: 'विस्तार से',
-  gh_copied: 'रिव्यू कॉपी हो गया ✓', gh_opening: 'Google Maps खुल रहा है…', gh_not_copied: 'अपने-आप कॉपी नहीं हुआ — नीचे रिव्यू पर देर तक दबाएँ और Copy करें।',
-  gh_s1: 'Google Maps में Doon Auto Service खुलेगा', gh_s1_search: 'नतीजों में Doon Auto Service पर टैप करें', gh_s2: '“Rate and review” के नीचे स्टार पर टैप करें', gh_s2_search: 'Reviews → Write a review खोलें', gh_s3: 'टेक्स्ट बॉक्स पर देर तक दबाएँ → Paste → Post', gh_again: 'Google Maps खोलें', gh_web: 'ब्राउज़र में खोलें',
+  gh_copied: 'रिव्यू कॉपी हो गया ✓', gh_opening: 'Google खुल रहा है…', gh_not_copied: 'अपने-आप कॉपी नहीं हुआ — नीचे रिव्यू पर देर तक दबाएँ और Copy करें।',
+  gh_s1: 'Google पर Doon Auto Service का रिव्यू बॉक्स खुलेगा', gh_s1_search: 'Google नतीजों में Doon Auto Service पर टैप करें', gh_s2: 'स्टार पर टैप करके रेटिंग चुनें', gh_s2_search: '“Write a review” पर टैप करें, फिर स्टार चुनें', gh_s3: 'टेक्स्ट बॉक्स पर देर तक दबाएँ → Paste → Post', gh_again: 'Google दोबारा खोलें', gh_web: 'ब्राउज़र में खोलें', gh_maps: 'इसके बजाय Google Maps ऐप इस्तेमाल करें', gh_login_hint: 'साइन इन माँगे? Maps ऐप में आमतौर पर पहले से साइन इन होता है।',
   privacy_title: 'प्राइवेसी', privacy_body: 'आपका वाहन, कोटेशन लिस्ट और विशलिस्ट सिर्फ़ आपके डिवाइस पर रहते हैं। जब तक आप खुद WhatsApp पर नहीं भेजते, दुकान तक कुछ नहीं जाता। रिव्यू असिस्टेंट में आपकी पसंद ड्राफ़्ट बनाने के लिए सर्वर पर जाती है और सेव नहीं होती।',
 };
 
@@ -135,8 +135,8 @@ const hinglish: Dict = {
   mood_loved: 'Bahut pasand aaya', mood_good: 'Achha', mood_meh: 'Theek nahi',
   generating: 'Words tune ho rahe hain…', regenerate: 'Naya version', your_review: 'Aapka review',
   copy_open: 'Copy karo & Google kholo', copied: 'Copy ho gaya!', copy_fail: 'Auto copy nahi hua — text select karke copy karo.', stars_note: 'Star rating aap Google pe khud chunoge.',
-  gh_copied: 'Review copy ho gaya ✓', gh_opening: 'Google Maps khul raha hai…', gh_not_copied: 'Auto copy nahi hua — neeche review pe long-press karke Copy karo.',
-  gh_s1: 'Google Maps mein Doon Auto Service khulega', gh_s1_search: 'Results mein Doon Auto Service pe tap karo', gh_s2: '“Rate and review” ke neeche stars pe tap karo', gh_s2_search: 'Reviews → Write a review kholo', gh_s3: 'Text box pe long-press → Paste → Post', gh_again: 'Google Maps kholo', gh_web: 'Browser mein kholo',
+  gh_copied: 'Review copy ho gaya ✓', gh_opening: 'Google khul raha hai…', gh_not_copied: 'Auto copy nahi hua — neeche review pe long-press karke Copy karo.',
+  gh_s1: 'Google pe Doon Auto Service ka review box khulega', gh_s1_search: 'Google results mein Doon Auto Service pe tap karo', gh_s2: 'Stars pe tap karke rating chuno', gh_s2_search: '“Write a review” pe tap karo, phir stars', gh_s3: 'Text box pe long-press → Paste → Post', gh_again: 'Google phir se kholo', gh_web: 'Browser mein kholo', gh_maps: 'Iski jagah Google Maps app use karo', gh_login_hint: 'Sign in maang raha hai? Maps app mein aksar pehle se sign in hota hai.',
 };
 
 export const enDict: Record<Key, string> = en;

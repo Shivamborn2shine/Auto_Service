@@ -1,12 +1,11 @@
 import { business, googleReviewUrl } from '../data/business';
 
 /**
- * App-first Google review handoff (same approach as the Hunger Hub build).
- * Browser review pages force a Google login, the Maps app usually is signed in — so we open the app
- * and fall back to the web only if it isn't there.
- * Until the owner confirms a Place ID we open the Maps listing via search (address-qualified) and the
- * guide tells the rider to tap "Reviews → Write a review". With a Place ID the web fallback becomes the
- * direct write-review dialog.
+ * Google review handoff — Google Search first.
+ * Most riders are already signed in to Google in their browser / Google app, so the primary path opens
+ * Google's own "write a review" box for this listing (search.google.com, by Place ID) in a new tab.
+ * The Google Maps app (Android intent / iOS comgooglemapsurl://) stays one tap away in the guide sheet
+ * as the backup when the browser asks them to sign in.
  */
 export type Platform = 'android' | 'ios' | 'desktop';
 export function platform(): Platform {
@@ -41,6 +40,15 @@ export function launchGoogleMaps(): Platform {
 }
 export const openReviewInBrowser = () => window.open(webTarget(), '_blank', 'noopener,noreferrer');
 
+/** Google Search target: the direct review box when we have a Place ID, else a plain Google search. */
+export const searchTarget = () => googleReviewUrl() || business.googleSearchUrl;
+/** Opens Google Search's review box in a new tab (same tab if pop-ups are blocked). Call from a tap. */
+export function openGoogleSearchReview() {
+  const url = searchTarget();
+  const w = window.open(url, '_blank');
+  if (w) { try { w.opener = null; } catch { /* cross-origin */ } } else window.location.href = url;
+}
+
 /* ---- tiny store so any button can open the guide sheet ---- */
 export type Handoff = { open: boolean; copied: 'yes' | 'no' | 'none'; text: string };
 let state: Handoff = { open: false, copied: 'none', text: '' };
@@ -64,7 +72,7 @@ export function copyNow(text: string): boolean {
   } catch { return false; }
 }
 
-/** Copy the review (if any), show the paste guide, and jump to Google Maps — all from one tap. */
+/** Copy the review (if any), show the paste guide, and open Google Search's review box — all from one tap. */
 export function startGoogleReview(text?: string) {
   let copied: 'yes' | 'no' | 'none' = 'none';
   if (text) {
@@ -72,5 +80,5 @@ export function startGoogleReview(text?: string) {
     if (copied !== 'yes') navigator.clipboard?.writeText(text).then(() => set({ copied: 'yes' }), () => {});
   }
   set({ open: true, copied, text: text ?? '' });
-  launchGoogleMaps();
+  openGoogleSearchReview();
 }
