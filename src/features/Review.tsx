@@ -21,6 +21,7 @@ import type { Key } from '../i18n/strings';
  */
 const STEPS = ['mood', 'got', 'love', 'better', 'words', 'ready'] as const;
 type Step = (typeof STEPS)[number];
+const AUTO_SKIP_MS = 3000;
 const MOOD_NEEDLE: Record<Mood, number> = { loved: 0.95, good: 0.7, mixed: 0.45, meh: 0.18 };
 
 export default function Review() {
@@ -34,6 +35,8 @@ export default function Review() {
   const [bad, setBad] = useState<string[]>([]);
   const [allGood, setAllGood] = useState(false);
   const [note, setNote] = useState('');
+  const [hold, setHold] = useState(false); // rider tapped the own-words box → never auto-skip
+  const autoSkipped = useRef(false);
   const [rLang, setRLang] = useState<Lang>(lang);
   const [length, setLength] = useState<'short' | 'detailed'>('short');
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -60,6 +63,15 @@ export default function Review() {
     setDraft(d); setText(d.text); setSeed(s); setBusy(false);
   };
   useEffect(() => { if (step === 'ready') void write(seed); }, [step, rLang, length]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // The own-words step is optional: if the rider doesn't touch it, glide on after 3 s (first visit only).
+  const autoSkip = step === 'words' && !hold && !note && !autoSkipped.current;
+  useEffect(() => {
+    if (!autoSkip) return;
+    const id = setTimeout(() => { autoSkipped.current = true; setDir(1); setI(STEPS.indexOf('ready')); window.scrollTo({ top: 0 }); }, AUTO_SKIP_MS);
+    return () => clearTimeout(id);
+  }, [autoSkip]);
+  useEffect(() => { if (step !== 'words' && i > STEPS.indexOf('words')) autoSkipped.current = true; }, [step, i]);
 
   const answered = { mood: !!mood, got: cats.length > 0, love: good.length + hl.length > 0, better: bad.length > 0 || allGood, words: note.trim().length > 0, ready: true }[step];
   const loveChips = useMemo(() => {
@@ -123,8 +135,12 @@ export default function Review() {
             )}
 
             {step === 'words' && (
-              <textarea value={note} onChange={(e) => setNote(e.target.value.slice(0, 300))} rows={4} placeholder={t('words_ph')}
-                className="mt-5 w-full resize-none rounded-2xl border-2 border-graphite-3 bg-graphite-2 p-4 text-[16px] leading-relaxed outline-none placeholder:text-steel focus:border-orange" />
+              <>
+                <textarea value={note} onChange={(e) => setNote(e.target.value.slice(0, 300))} onFocus={() => setHold(true)} onPointerDown={() => setHold(true)}
+                  rows={4} placeholder={t('words_ph')}
+                  className="mt-5 w-full resize-none rounded-2xl border-2 border-graphite-3 bg-graphite-2 p-4 text-[16px] leading-relaxed outline-none placeholder:text-steel focus:border-orange" />
+                {autoSkip && <p className="mt-2 text-[12.5px] text-steel">{t('auto_skip_hint')}</p>}
+              </>
             )}
 
             {step === 'ready' && (
@@ -152,7 +168,10 @@ export default function Review() {
           ) : answered ? (
             <Breathe on onClick={next}>{t('cont')}<ArrowRight className="h-5 w-5" /></Breathe>
           ) : (
-            <button onClick={next} className="btn w-full border border-graphite-3 bg-graphite-2/90 uppercase tracking-wide text-silver">{t('skip_step')}</button>
+            <button onClick={next} className="btn relative w-full overflow-hidden border border-graphite-3 bg-graphite-2/90 uppercase tracking-wide text-silver">
+              {autoSkip && <motion.span key={`as-${i}`} aria-hidden className="absolute inset-y-0 left-0 bg-orange/25" initial={{ width: '0%' }} animate={{ width: '100%' }} transition={{ duration: AUTO_SKIP_MS / 1000, ease: 'linear' }} />}
+              <span className="relative">{t('skip_step')}</span>
+            </button>
           )}
         </div>
       </div>
