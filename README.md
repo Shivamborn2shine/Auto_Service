@@ -28,7 +28,7 @@ Kept deliberately simple — a neighbourhood shop site, not an app (simplified o
 | --- | --- |
 | `/` | "Ignite Your Ride" intro (≈2.5 s, skippable, once per session, sound off by default, static for reduced motion), then a one-time "Pit Stop" review invite. Hero with **Ask on WhatsApp** and **Call**, what we help with, review card, directions. `/?intro` replays the intro. |
 | `/products` | Proposed catalogue (9 sections). Each item has an **Ask** button that opens WhatsApp with "do you have X? price / fit?". No prices on the site. |
-| `/review` | Review assistant: mood → what you got done → what was great → what could be better → own words → ready. EN / HI / Hinglish, edit, regenerate, Copy & open Google. |
+| `/review` | Short review: what you got done → what was great → ready (both picks required). EN / HI / Hinglish, edit, regenerate, Copy & open Google. |
 | `/visit` | Address (EN/HI), directions, map, Call, WhatsApp; hours appear once confirmed. |
 
 Header: logo, language switch, call button. Bottom nav: Home · Products · Review · Visit (hidden during the review).

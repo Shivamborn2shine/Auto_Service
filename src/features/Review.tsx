@@ -4,39 +4,31 @@ import { ArrowRight, Check, Copy, Pencil, RefreshCw } from 'lucide-react';
 import { useI18n, LANGS } from '../i18n/I18n';
 import { categories, type CatId } from '../data/catalogue';
 import { tx, type Lang } from '../data/types';
-import { BAD, CLOSERS, GOOD, HIGHLIGHTS, MOODS, MOOD_EMOJI, type Chip, type Mood } from '../data/reviewChips';
+import { CLOSERS, GOOD, HIGHLIGHTS, type Chip } from '../data/reviewChips';
 import type { ReviewInput } from '../lib/composeReview';
 import { generateReview, type Draft } from '../lib/reviewApi';
 import { business } from '../data/business';
 import { copyNow, startGoogleReview } from '../lib/googleReview';
 import { Breathe, Progress, Q, Seg, slide } from '../components/Flow';
 import { CAT_ICON } from '../components/Brand';
-import { Gauge, angleFor } from '../components/Gauge';
 import type { Key } from '../i18n/strings';
 
 /**
- * Calm review flow: one question per screen · feeling first · big targets · optional steps say "Skip" ·
- * Continue revs once there's an answer · the draft writes itself on the last screen.
- * No star gating — stars are chosen on Google. Negatives are always kept.
+ * Short review flow (kept deliberately brief for a simple shop):
+ * 1. what you got done / bought → 2. what was great → 3. the draft, ready to post on Google.
+ * Both picks are required so the draft always has the rider's own statements to work from.
+ * The mood is a fixed "good" since only positive statements are collected; stars are still chosen on Google.
  */
-const STEPS = ['mood', 'got', 'love', 'better', 'words', 'ready'] as const;
+const STEPS = ['got', 'love', 'ready'] as const;
 type Step = (typeof STEPS)[number];
-const AUTO_SKIP_MS = 3000;
-const MOOD_NEEDLE: Record<Mood, number> = { loved: 0.95, good: 0.7, mixed: 0.45, meh: 0.18 };
 
 export default function Review() {
   const { t, lang } = useI18n();
   const [i, setI] = useState(0);
   const [dir, setDir] = useState(1);
-  const [mood, setMood] = useState<Mood | null>(null);
   const [cats, setCats] = useState<CatId[]>([]);
   const [good, setGood] = useState<string[]>([]);
   const [hl, setHl] = useState<string[]>([]);
-  const [bad, setBad] = useState<string[]>([]);
-  const [allGood, setAllGood] = useState(false);
-  const [note, setNote] = useState('');
-  const [hold, setHold] = useState(false); // rider tapped the own-words box → never auto-skip
-  const autoSkipped = useRef(false);
   const [rLang, setRLang] = useState<Lang>(lang);
   const [length, setLength] = useState<'short' | 'detailed'>('short');
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -54,7 +46,7 @@ export default function Review() {
   const next = () => go(i + 1);
   const tog = <T extends string,>(set: React.Dispatch<React.SetStateAction<T[]>>) => (id: T) => set((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
 
-  const input: ReviewInput = { vehicle: '', cats, mood, good, bad, highlights: hl, note, lang: rLang, length };
+  const input: ReviewInput = { vehicle: '', cats, mood: 'good', good, bad: [], highlights: hl, note: '', lang: rLang, length };
   const reqRef = useRef(0);
   const write = async (s: number) => {
     const id = ++reqRef.current; setBusy(true); setCopied(false);
@@ -64,22 +56,12 @@ export default function Review() {
   };
   useEffect(() => { if (step === 'ready') void write(seed); }, [step, rLang, length]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // The own-words step is optional: if the rider doesn't touch it, glide on after 3 s (first visit only).
-  const autoSkip = step === 'words' && !hold && !note && !autoSkipped.current;
-  useEffect(() => {
-    if (!autoSkip) return;
-    const id = setTimeout(() => { autoSkipped.current = true; setDir(1); setI(STEPS.indexOf('ready')); window.scrollTo({ top: 0 }); }, AUTO_SKIP_MS);
-    return () => clearTimeout(id);
-  }, [autoSkip]);
-  useEffect(() => { if (step !== 'words' && i > STEPS.indexOf('words')) autoSkipped.current = true; }, [step, i]);
-
-  const answered = { mood: !!mood, got: cats.length > 0, love: good.length + hl.length > 0, better: bad.length > 0 || allGood, words: note.trim().length > 0, ready: true }[step];
+  const answered = { got: cats.length > 0, love: good.length + hl.length > 0, ready: true }[step];
   const loveChips = useMemo(() => {
     const primary = [...GOOD.slice(0, 4), ...hlChips.slice(0, 3), CLOSERS[0]];
     const rest = [...GOOD, ...hlChips, ...CLOSERS].filter((c) => !primary.includes(c));
     return { list: [...primary, ...rest], limit: primary.length };
   }, [hlChips]);
-  const title = step === 'love' && (mood === 'mixed' || mood === 'meh') ? t('q_love_meh') : t(`q_${step}` as Key);
 
   return (
     <div className="mx-auto flex min-h-[calc(100dvh-60px)] max-w-md flex-col px-4 pb-36">
@@ -87,61 +69,28 @@ export default function Review() {
       <div className="relative mt-6 flex-1 overflow-x-clip">
         <AnimatePresence mode="popLayout" custom={dir} initial={false}>
           <motion.section key={step} custom={dir} variants={slide} initial="enter" animate="center" exit="exit" transition={{ type: 'spring', stiffness: 260, damping: 30 }} className="w-full">
-            <Q title={title} sub={t(`q_${step}_sub` as Key)} />
-
-            {step === 'mood' && (
-              <>
-                <div className="mt-6 grid grid-cols-2 gap-3" role="radiogroup">
-                  {MOODS.map((m, k) => (
-                    <motion.button key={m} role="radio" aria-checked={mood === m} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 * k }} whileTap={{ scale: 0.95 }}
-                      onClick={() => { setMood(m); setTimeout(() => { setDir(1); setI(1); }, 520); }}
-                      className={`carbon relative flex aspect-[5/4] flex-col items-center justify-center gap-1 overflow-hidden rounded-2xl border-2 transition-colors ${mood === m ? 'border-orange shadow-glow' : 'border-white/[.06]'}`}>
-                      <Gauge lit={mood === m ? MOOD_NEEDLE[m] : 0} needleDeg={angleFor(mood === m ? MOOD_NEEDLE[m] : 0)} className="h-16 w-16" />
-                      <span className="flex items-center gap-1.5 text-[15px] font-bold"><span>{MOOD_EMOJI[m]}</span>{t(`mood_${m}` as Key)}</span>
-                    </motion.button>
-                  ))}
-                </div>
-                <button onClick={() => startGoogleReview()} className="mx-auto mt-8 flex items-center gap-2 text-[13px] font-semibold text-silver/80 underline-offset-4 hover:underline"><GoogleG small />{t('write_own')}</button>
-              </>
-            )}
+            <Q title={t(`q_${step}` as Key)} sub={t(`q_${step}_sub` as Key)} />
 
             {step === 'got' && (
-              <div className="mt-5 grid grid-cols-2 gap-2">
-                {categories.map((c, k) => {
-                  const Icon = CAT_ICON[c.id];
-                  const on = cats.includes(c.id);
-                  return (
-                    <motion.button key={c.id} initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: k * 0.025 }} whileTap={{ scale: 0.95 }}
-                      onClick={() => tog(setCats)(c.id)} aria-pressed={on}
-                      className={`flex min-h-[54px] items-center gap-2.5 rounded-xl border-2 px-3 text-left text-[14px] font-bold leading-tight transition-colors ${on ? 'border-orange bg-orange text-carbon' : 'border-graphite-3 bg-graphite-2'}`}>
-                      <Icon className={`h-5 w-5 shrink-0 ${on ? '' : 'text-orange'}`} />{tx(c.name, lang)}
-                    </motion.button>
-                  );
-                })}
-              </div>
+              <>
+                <div className="mt-5 grid grid-cols-2 gap-2">
+                  {categories.map((c, k) => {
+                    const Icon = CAT_ICON[c.id];
+                    const on = cats.includes(c.id);
+                    return (
+                      <motion.button key={c.id} initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: k * 0.025 }} whileTap={{ scale: 0.95 }}
+                        onClick={() => tog(setCats)(c.id)} aria-pressed={on}
+                        className={`flex min-h-[54px] items-center gap-2.5 rounded-xl border-2 px-3 text-left text-[14px] font-bold leading-tight transition-colors ${on ? 'border-orange bg-orange text-carbon' : 'border-graphite-3 bg-graphite-2'}`}>
+                        <Icon className={`h-5 w-5 shrink-0 ${on ? '' : 'text-orange'}`} />{tx(c.name, lang)}
+                      </motion.button>
+                    );
+                  })}
+                </div>
+                <button onClick={() => startGoogleReview()} className="mx-auto mt-7 flex items-center gap-2 text-[13px] font-semibold text-silver/80 underline-offset-4 hover:underline"><GoogleG small />{t('write_own')}</button>
+              </>
             )}
 
             {step === 'love' && <Chips chips={loveChips.list} sel={[...hl, ...good]} onTog={(id) => (hlChips.some((c) => c.id === id) ? tog(setHl)(id) : tog(setGood)(id))} lang={lang} limit={loveChips.limit} />}
-
-            {step === 'better' && (
-              <>
-                <motion.button whileTap={{ scale: 0.97 }} aria-pressed={allGood}
-                  onClick={() => { setAllGood(true); setBad([]); setTimeout(() => { setDir(1); setI(STEPS.indexOf('words')); }, 380); }}
-                  className={`mt-5 flex w-full items-center gap-3 rounded-xl border-2 px-4 py-3.5 text-left font-bold transition-colors ${allGood ? 'border-ok bg-ok/10' : 'border-graphite-3 bg-graphite-2'}`}>
-                  <span className="text-2xl">👌</span>{t('all_good')}{allGood && <Check className="ml-auto h-5 w-5 text-ok" />}
-                </motion.button>
-                <Chips chips={BAD} sel={bad} onTog={(id) => { setAllGood(false); tog(setBad)(id); }} lang={lang} limit={BAD.length} dark />
-              </>
-            )}
-
-            {step === 'words' && (
-              <>
-                <textarea value={note} onChange={(e) => setNote(e.target.value.slice(0, 300))} onFocus={() => setHold(true)} onPointerDown={() => setHold(true)}
-                  rows={4} placeholder={t('words_ph')}
-                  className="mt-5 w-full resize-none rounded-2xl border-2 border-graphite-3 bg-graphite-2 p-4 text-[16px] leading-relaxed outline-none placeholder:text-steel focus:border-orange" />
-                {autoSkip && <p className="mt-2 text-[12.5px] text-steel">{t('auto_skip_hint')}</p>}
-              </>
-            )}
 
             {step === 'ready' && (
               <div className="mt-5">
@@ -163,15 +112,8 @@ export default function Review() {
             <Breathe on={!busy && !!text} onClick={() => { startGoogleReview(text); setCopied(true); }} disabled={busy || !text}>
               {copied ? <><Check className="h-5 w-5" />{t('copied')}</> : <><GoogleG />{t('copy_open')}</>}
             </Breathe>
-          ) : step === 'mood' ? (
-            <Breathe on={!!mood} onClick={next} disabled={!mood}>{t('cont')}<ArrowRight className="h-5 w-5" /></Breathe>
-          ) : answered ? (
-            <Breathe on onClick={next}>{t('cont')}<ArrowRight className="h-5 w-5" /></Breathe>
           ) : (
-            <button onClick={next} className="btn relative w-full overflow-hidden border border-graphite-3 bg-graphite-2/90 uppercase tracking-wide text-silver">
-              {autoSkip && <motion.span key={`as-${i}`} aria-hidden className="absolute inset-y-0 left-0 bg-orange/25" initial={{ width: '0%' }} animate={{ width: '100%' }} transition={{ duration: AUTO_SKIP_MS / 1000, ease: 'linear' }} />}
-              <span className="relative">{t('skip_step')}</span>
-            </button>
+            <Breathe on={answered} onClick={next} disabled={!answered}>{t('cont')}<ArrowRight className="h-5 w-5" /></Breathe>
           )}
         </div>
       </div>
