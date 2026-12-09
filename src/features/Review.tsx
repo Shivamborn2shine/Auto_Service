@@ -1,10 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Check, Copy, Pencil, RefreshCw } from 'lucide-react';
 import { useI18n, LANGS } from '../i18n/I18n';
 import { categories, type CatId } from '../data/catalogue';
 import { tx, type Lang } from '../data/types';
-import { CLOSERS, GOOD, HIGHLIGHTS, type Chip } from '../data/reviewChips';
 import type { ReviewInput } from '../lib/composeReview';
 import { generateReview, type Draft } from '../lib/reviewApi';
 import { business } from '../data/business';
@@ -14,12 +13,11 @@ import { CAT_ICON } from '../components/Brand';
 import type { Key } from '../i18n/strings';
 
 /**
- * Short review flow (kept deliberately brief for a simple shop):
- * 1. what you got done / bought → 2. what was great → 3. the draft, ready to post on Google.
- * Both picks are required so the draft always has the rider's own statements to work from.
- * The mood is a fixed "good" since only positive statements are collected; stars are still chosen on Google.
+ * Shortest review flow for a simple shop: 1. what you got done / bought → 2. the draft, ready to post on Google.
+ * At least one pick is required. The mood is a fixed "good" (no praise or criticism is asked for, so the draft
+ * only states what was done); the rider can edit it and still chooses the stars on Google.
  */
-const STEPS = ['got', 'love', 'ready'] as const;
+const STEPS = ['got', 'ready'] as const;
 type Step = (typeof STEPS)[number];
 
 export default function Review() {
@@ -27,8 +25,6 @@ export default function Review() {
   const [i, setI] = useState(0);
   const [dir, setDir] = useState(1);
   const [cats, setCats] = useState<CatId[]>([]);
-  const [good, setGood] = useState<string[]>([]);
-  const [hl, setHl] = useState<string[]>([]);
   const [rLang, setRLang] = useState<Lang>(lang);
   const [length, setLength] = useState<'short' | 'detailed'>('short');
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -39,14 +35,12 @@ export default function Review() {
   useEffect(() => { setRLang(lang); }, [lang]);
 
   const step: Step = STEPS[i];
-  const hlChips = useMemo(() => cats.flatMap((c) => HIGHLIGHTS[c] ?? []), [cats]);
-  useEffect(() => { setHl((h) => h.filter((id) => hlChips.some((c) => c.id === id))); }, [hlChips]);
 
   const go = (n: number) => { if (n < 0 || n >= STEPS.length) return; setDir(n > i ? 1 : -1); setI(n); window.scrollTo({ top: 0 }); };
   const next = () => go(i + 1);
   const tog = <T extends string,>(set: React.Dispatch<React.SetStateAction<T[]>>) => (id: T) => set((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
 
-  const input: ReviewInput = { vehicle: '', cats, mood: 'good', good, bad: [], highlights: hl, note: '', lang: rLang, length };
+  const input: ReviewInput = { vehicle: '', cats, mood: 'good', good: [], bad: [], highlights: [], note: '', lang: rLang, length };
   const reqRef = useRef(0);
   const write = async (s: number) => {
     const id = ++reqRef.current; setBusy(true); setCopied(false);
@@ -56,12 +50,7 @@ export default function Review() {
   };
   useEffect(() => { if (step === 'ready') void write(seed); }, [step, rLang, length]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const answered = { got: cats.length > 0, love: good.length + hl.length > 0, ready: true }[step];
-  const loveChips = useMemo(() => {
-    const primary = [...GOOD.slice(0, 4), ...hlChips.slice(0, 3), CLOSERS[0]];
-    const rest = [...GOOD, ...hlChips, ...CLOSERS].filter((c) => !primary.includes(c));
-    return { list: [...primary, ...rest], limit: primary.length };
-  }, [hlChips]);
+  const answered = { got: cats.length > 0, ready: true }[step];
 
   return (
     <div className="mx-auto flex min-h-[calc(100dvh-60px)] max-w-md flex-col px-4 pb-36">
@@ -90,8 +79,6 @@ export default function Review() {
               </>
             )}
 
-            {step === 'love' && <Chips chips={loveChips.list} sel={[...hl, ...good]} onTog={(id) => (hlChips.some((c) => c.id === id) ? tog(setHl)(id) : tog(setGood)(id))} lang={lang} limit={loveChips.limit} />}
-
             {step === 'ready' && (
               <div className="mt-5">
                 <div className="flex gap-2">
@@ -117,25 +104,6 @@ export default function Review() {
           )}
         </div>
       </div>
-    </div>
-  );
-}
-
-function Chips({ chips, sel, onTog, lang, limit, dark }: { chips: Chip[]; sel: string[]; onTog: (id: string) => void; lang: Lang; limit: number; dark?: boolean }) {
-  const { t } = useI18n();
-  const [all, setAll] = useState(false);
-  const shown = all ? chips : chips.slice(0, limit).concat(chips.slice(limit).filter((c) => sel.includes(c.id)));
-  return (
-    <div className="mt-5">
-      <div className="flex flex-wrap gap-2">
-        {shown.map((c, k) => (
-          <motion.button key={c.id} layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: Math.min(k, 10) * 0.03 }}
-            whileTap={{ scale: 0.92 }} onClick={() => onTog(c.id)} aria-pressed={sel.includes(c.id)} className={`chip ${dark ? 'chip-bad' : ''}`}>
-            <span className="text-[17px]">{c.emoji}</span>{c.label[lang]}
-          </motion.button>
-        ))}
-      </div>
-      {chips.length > limit && <button onClick={() => setAll((a) => !a)} className="mt-4 text-sm font-bold text-orange">{all ? t('fewer_opts') : `+ ${t('more_opts')}`}</button>}
     </div>
   );
 }
