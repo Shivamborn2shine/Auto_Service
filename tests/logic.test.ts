@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { composeReview, hasSubstance, type ReviewInput } from '../src/lib/composeReview';
-import { buildEnquiry, waLink } from '../src/lib/quote';
+import { askLink, askText, waLink } from '../src/lib/quote';
 import { categories, items, itemById } from '../src/data/catalogue';
-import { brands, ideasFor, vehicleLabel } from '../src/data/vehicles';
 import { PARTS, SHOWCASE, STOCK, buildItems, isValidBuild } from '../src/data/build';
 import { ALL_CHIPS, BAD } from '../src/data/reviewChips';
 import { business, googleReviewUrl } from '../src/data/business';
@@ -47,27 +46,24 @@ describe('review composer', () => {
   });
 });
 
-describe('quote enquiry', () => {
-  it('lists only what the rider picked, with no prices or fit promises', () => {
-    const m = buildEnquiry({ vehicle: 'Bajaj Pulsar 150', itemIds: ['l-led-hl', 'p-crash', 'nope'], extras: ['horn check'], note: 'evening is best', photo: true, name: 'Aman', lang: 'en' });
-    expect(m).toContain('Bajaj Pulsar 150'); expect(m).toContain('• LED headlight'); expect(m).toContain('• Crash guard'); expect(m).toContain('• horn check');
-    expect(m).toContain('Name: Aman'); expect(m).toContain('evening is best'); expect(m).toMatch(/photo/i);
-    expect(m).not.toMatch(/₹|nope/); expect(m).toMatch(/whether it fits/);
-  });
-  it('asks for suggestions when nothing is picked', () => {
-    expect(buildEnquiry({ vehicle: '', itemIds: [], extras: [], note: '', photo: false, name: '', lang: 'hinglish' })).toContain('suggest');
+describe('WhatsApp ask', () => {
+  it('asks a plain question about one item, with no prices or fit promises', () => {
+    const m = askText('en', 'p-crash');
+    expect(m).toContain('do you have Crash guard?'); expect(m).toMatch(/whether it fits/); expect(m).not.toMatch(/₹/);
+    expect(askText('hi', 'p-crash')).toMatch(/[ऀ-ॿ]/);
+    expect(askText('hinglish')).toContain('poochna');
   });
   it('builds WhatsApp links only for a plausible number', () => {
     expect(waLink('', 'hi')).toBeNull(); expect(waLink('12345', 'hi')).toBeNull();
     expect(waLink('+91 98765-43210', 'a b&c')).toBe('https://wa.me/919876543210?text=a%20b%26c');
   });
-  it('uses the confirmed shop number for WhatsApp quotes', () => {
-    expect(waLink(business.whatsapp, 'x')).toBe('https://wa.me/918445114082?text=x');
+  it('uses the confirmed shop number', () => {
+    expect(askLink('en')).toBe(`https://wa.me/918445114082?text=${encodeURIComponent(askText('en'))}`);
     expect(business.phone).toBe('+918445114082');
   });
 });
 
-describe('catalogue & vehicles', () => {
+describe('catalogue', () => {
   it('has unique ids, every item in a real category, translations, and no prices', () => {
     expect(new Set(items.map((i) => i.id)).size).toBe(items.length);
     expect(items.every((i) => categories.some((c) => c.id === i.cat))).toBe(true);
@@ -75,24 +71,6 @@ describe('catalogue & vehicles', () => {
     expect(items.every((i) => i.name.hi && i.name.hinglish)).toBe(true);
     expect(JSON.stringify(items)).not.toMatch(/₹|price\s*:/i);
     expect(business.sampleCatalogue).toBe(true);
-  });
-  it('covers the requested brands with unique model ids', () => {
-    expect(brands.map((b) => b.name)).toEqual(['Royal Enfield', 'Hero', 'Honda', 'Bajaj', 'TVS', 'Yamaha', 'KTM', 'Suzuki', 'Other']);
-    const ids = brands.flatMap((b) => b.models.map((m) => m.id));
-    expect(new Set(ids).size).toBe(ids.length);
-  });
-  it('ideas cover every category exactly once per segment', () => {
-    for (const v of [null, { brandId: 're', modelId: 're-classic-350' }, { brandId: 'honda', modelId: 'honda-activa' }, { brandId: 'other', custom: 'Jawa 42' }]) {
-      const ideas = ideasFor(v);
-      expect([...ideas].sort()).toEqual(categories.map((c) => c.id).sort());
-    }
-    expect(ideasFor({ brandId: 'honda', modelId: 'honda-activa' })[0]).toBe('comfort');
-  });
-  it('labels vehicles', () => {
-    expect(vehicleLabel({ brandId: 're', modelId: 're-classic-350' })).toBe('Royal Enfield Classic 350');
-    expect(vehicleLabel({ brandId: 'other', custom: ' Jawa 42 ' })).toBe('Jawa 42');
-    expect(vehicleLabel({ brandId: 'ktm', custom: 'Duke 125' })).toBe('KTM Duke 125');
-    expect(vehicleLabel({ brandId: 'zzz' })).toBe('');
   });
 });
 

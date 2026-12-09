@@ -5,12 +5,10 @@ import { useI18n, LANGS } from '../i18n/I18n';
 import { categories, type CatId } from '../data/catalogue';
 import { tx, type Lang } from '../data/types';
 import { BAD, CLOSERS, GOOD, HIGHLIGHTS, MOODS, MOOD_EMOJI, type Chip, type Mood } from '../data/reviewChips';
-import { brands, vehicleLabel } from '../data/vehicles';
 import type { ReviewInput } from '../lib/composeReview';
 import { generateReview, type Draft } from '../lib/reviewApi';
 import { business } from '../data/business';
 import { copyNow, startGoogleReview } from '../lib/googleReview';
-import { useRide } from '../lib/ride';
 import { Breathe, Progress, Q, Seg, slide } from '../components/Flow';
 import { CAT_ICON } from '../components/Brand';
 import { Gauge, angleFor } from '../components/Gauge';
@@ -21,17 +19,15 @@ import type { Key } from '../i18n/strings';
  * Continue revs once there's an answer · the draft writes itself on the last screen.
  * No star gating — stars are chosen on Google. Negatives are always kept.
  */
-const STEPS = ['mood', 'vehicle', 'got', 'love', 'better', 'words', 'ready'] as const;
+const STEPS = ['mood', 'got', 'love', 'better', 'words', 'ready'] as const;
 type Step = (typeof STEPS)[number];
 const MOOD_NEEDLE: Record<Mood, number> = { loved: 0.95, good: 0.7, mixed: 0.45, meh: 0.18 };
 
 export default function Review() {
   const { t, lang } = useI18n();
-  const { vehicle } = useRide();
   const [i, setI] = useState(0);
   const [dir, setDir] = useState(1);
   const [mood, setMood] = useState<Mood | null>(null);
-  const [veh, setVeh] = useState(() => vehicleLabel(vehicle));
   const [cats, setCats] = useState<CatId[]>([]);
   const [good, setGood] = useState<string[]>([]);
   const [hl, setHl] = useState<string[]>([]);
@@ -55,7 +51,7 @@ export default function Review() {
   const next = () => go(i + 1);
   const tog = <T extends string,>(set: React.Dispatch<React.SetStateAction<T[]>>) => (id: T) => set((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
 
-  const input: ReviewInput = { vehicle: veh, cats, mood, good, bad, highlights: hl, note, lang: rLang, length };
+  const input: ReviewInput = { vehicle: '', cats, mood, good, bad, highlights: hl, note, lang: rLang, length };
   const reqRef = useRef(0);
   const write = async (s: number) => {
     const id = ++reqRef.current; setBusy(true); setCopied(false);
@@ -65,7 +61,7 @@ export default function Review() {
   };
   useEffect(() => { if (step === 'ready') void write(seed); }, [step, rLang, length]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const answered = { mood: !!mood, vehicle: veh.trim().length > 1, got: cats.length > 0, love: good.length + hl.length > 0, better: bad.length > 0 || allGood, words: note.trim().length > 0, ready: true }[step];
+  const answered = { mood: !!mood, got: cats.length > 0, love: good.length + hl.length > 0, better: bad.length > 0 || allGood, words: note.trim().length > 0, ready: true }[step];
   const loveChips = useMemo(() => {
     const primary = [...GOOD.slice(0, 4), ...hlChips.slice(0, 3), CLOSERS[0]];
     const rest = [...GOOD, ...hlChips, ...CLOSERS].filter((c) => !primary.includes(c));
@@ -94,21 +90,6 @@ export default function Review() {
                   ))}
                 </div>
                 <button onClick={() => startGoogleReview()} className="mx-auto mt-8 flex items-center gap-2 text-[13px] font-semibold text-silver/80 underline-offset-4 hover:underline"><GoogleG small />{t('write_own')}</button>
-              </>
-            )}
-
-            {step === 'vehicle' && (
-              <>
-                {vehicle && vehicleLabel(vehicle) && (
-                  <button onClick={() => setVeh(vehicleLabel(vehicle))} aria-pressed={veh === vehicleLabel(vehicle)} className="chip mt-5">🏍️ {vehicleLabel(vehicle)}</button>
-                )}
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {brands.filter((b) => b.id !== 'other').map((b) => (
-                    <button key={b.id} onClick={() => setVeh(veh.startsWith(b.name) ? '' : `${b.name} `)} aria-pressed={veh.startsWith(b.name)} className="chip">{b.name}</button>
-                  ))}
-                </div>
-                <input value={veh} onChange={(e) => setVeh(e.target.value.slice(0, 40))} placeholder={t('g_model_ph')} aria-label={t('q_vehicle')}
-                  className="mt-4 w-full rounded-xl border-2 border-graphite-3 bg-graphite-2 px-4 py-3 text-[16px] outline-none placeholder:text-steel focus:border-orange" />
               </>
             )}
 

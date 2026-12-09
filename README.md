@@ -22,24 +22,25 @@ labels the draft "Smart draft".
 
 ## What's in it
 
+Kept deliberately simple — a neighbourhood shop site, not an app (simplified on 2026-12-09).
+
 | Route | Feature |
 | --- | --- |
-| `/` | "Ignite Your Ride" intro (≈2.5 s; skippable from the first frame by button, tap or Esc; once per session; sound off by default and only from a tap; static for reduced motion; never blocks the page). Hero, quick tiles, categories, before/after, review CTA, directions. `/?intro` replays the intro. |
-| `/products` | Proposed catalogue (9 categories), **price on enquiry**, add to quote. Categories reorder by the rider's bike segment. |
-| `/garage` | My Garage: brand → model (or type it) → "ideas to explore", always with *ask the shop to confirm fit*. |
-| `/build` | Build Your Ride: solid-fill SVG motorcycle, swap headlight / mirrors / seat / guard / styling + paint, headlight on/off, wishlist (localStorage), send the parts to the quote. |
-| `/quote` | Smart quote: vehicle + items + extra requests + note + "I'll attach a photo" → WhatsApp prefilled message. **Send is disabled until a WhatsApp number is confirmed**; "Copy" works now. |
-| `/gallery` | Before/after slider (drag or keyboard), build ideas (illustrations), photo placeholders. |
-| `/review` | AI review assistant: mood → vehicle → what you got done → what was great → what could be better → own words → ready. EN / HI / Hinglish, short/detailed, edit, regenerate, Copy & open Google. |
-| `/visit` | Address (EN/HI), Google Maps directions + map embed. Call / WhatsApp / hours appear only once confirmed. |
+| `/` | "Ignite Your Ride" intro (≈2.5 s, skippable, once per session, sound off by default, static for reduced motion), then a one-time "Pit Stop" review invite. Hero with **Ask on WhatsApp** and **Call**, what we help with, review card, directions. `/?intro` replays the intro. |
+| `/products` | Proposed catalogue (9 sections). Each item has an **Ask** button that opens WhatsApp with "do you have X? price / fit?". No prices on the site. |
+| `/review` | Review assistant: mood → what you got done → what was great → what could be better → own words → ready. EN / HI / Hinglish, edit, regenerate, Copy & open Google. |
+| `/visit` | Address (EN/HI), directions, map, Call, WhatsApp; hours appear once confirmed. |
 
-Bottom nav: Home · Products · Review · Visit (hidden on focused flows: Review, Garage, Build, Quote).
+Header: logo, language switch, call button. Bottom nav: Home · Products · Review · Visit (hidden during the review).
+
+Removed for simplicity (still in git history, commit `12e94be`, if ever wanted back): My Garage,
+Build Your Ride configurator + wishlist, quote list, gallery / before-after slider.
 
 ### Honesty rules (carried over from Hunger Hub)
 - Review chips are the customer's own first-person statements; the composer and the AI prompt never add
   claims, prices, fitment, or intent to return/recommend unless chosen. Negatives are always kept.
 - **No star gating** — everyone gets the same path; stars are chosen on Google.
-- No fitment/compatibility claims anywhere: "Ideas" are by riding style, labelled *ask the shop to confirm fit*.
+- No fitment/compatibility claims anywhere; product questions go to the shop on WhatsApp.
 - Sample catalogue, gallery placeholders and the illustrated bike are clearly labelled.
 
 ### Google review handoff
@@ -56,9 +57,9 @@ All in `src/data/business.ts` unless noted. Empty = hidden/disabled in the UI.
 - [x] **Google Place ID** `ChIJQ1pjh4wpCTkRFH5eRFidp7k` + CID `13377834220557073940` (verified profile).
 - [ ] **Opening hours** (`hours`).
 - [ ] **Logo** — replace the placeholder speedometer mark (`src/components/Brand.tsx`, `public/favicon.svg`); add PNG icons + an OG image.
-- [ ] **Real photos** — gallery placeholders (`src/features/Gallery.tsx`), then set `sampleGallery: false`.
+- [ ] **Real photos** — optional; a simple photo strip can be added on the homepage once there are real shop photos.
 - [ ] **Actual inventory / services** — replace the proposed items in `src/data/catalogue.ts`, then set `sampleCatalogue: false`.
-- [ ] Confirm which brands/models they actually serve (`src/data/vehicles.ts`) and whether cars are in scope.
+- [ ] Confirm whether cars are in scope (currently bike-focused).
 - [ ] Instagram (optional), any verified fitment lists (only then may the UI say "fits").
 - [x] Git remote — https://github.com/Shivamborn2shine/Auto_Service (branch `main`).
 

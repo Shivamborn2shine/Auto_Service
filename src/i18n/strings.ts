@@ -11,6 +11,8 @@ const en = {
   rp_ready: 'Ready…', rp_go: 'Lights out · Go!', rp_eyebrow: 'Pit stop · 60 seconds', rp_title: 'How was your ride with us?', rp_sub: 'Tell other riders in Doon how it went — the good and the not-so-good. Honest beats perfect.', rp_how: 'How it works', rp_p1: 'About a minute', rp_p2: 'Your own words', rp_p3: 'You pick the stars', rp_cta: 'Start my review', rp_later: 'Maybe later',
   // intro
   ignite: 'Ignite your ride', replay: 'Replay intro', sound_on: 'Sound on', sound_off: 'Sound off', tap_skip: 'Tap anywhere to skip',
+  // simple shop
+  ask_wa: 'Ask on WhatsApp', ask_short: 'Ask', call_us: 'Call the shop', see_products: 'See products', simple_sub: 'Bike accessories, fitting and repairs on Gandhi Road. Ask us anything on WhatsApp or drop by.',
   // home
   hero_eyebrow: 'Gandhi Road · Tehsil Chowk · Dehradun', hero_cta_build: 'Build your ride', hero_cta_garage: 'Open my garage',
   quick_title: 'Your digital garage', q_garage: 'My Garage', q_garage_d: 'Pick your bike, see ideas', q_build: 'Build Your Ride', q_build_d: 'Try seats, lights, guards', q_quote: 'Get a quote', q_quote_d: 'Send a list on WhatsApp', q_review: 'Rate your visit', q_review_d: 'Takes about a minute',
@@ -20,7 +22,7 @@ const en = {
   visit_title: 'Find the shop', directions: 'Directions', open_maps: 'Open in Google Maps', call: 'Call', whatsapp: 'WhatsApp', hours: 'Hours', hours_tbc: 'Hours not listed yet — check Google Maps before you ride over.',
   your_ride: 'Your ride', set_ride: 'Set your ride', change: 'Change',
   // products
-  products_title: 'Parts & accessories', products_sub: 'Tap + to add things to your quote list. No prices here — the shop will tell you.', in_quote: 'In quote', add_quote: 'Add to quote', ideas_for: 'Ideas for', all: 'All', service: 'Service',
+  products_title: 'Parts & accessories', products_sub: 'Tap Ask to check price and stock on WhatsApp.', in_quote: 'In quote', add_quote: 'Add to quote', ideas_for: 'Ideas for', all: 'All', service: 'Service',
   // garage
   g_brand: 'Which brand do you ride?', g_brand_sub: 'Pick one — you can change it any time.', g_model: 'Which model?', g_model_sub: 'Tap yours — or type it below.', g_type: 'Not listed? Type it in.', g_model_ph: 'e.g. Pulsar 220F', g_other_ph: 'Brand and model, e.g. Jawa 42',
   g_ready: 'Your garage', g_ready_sub: 'Ideas riders with this kind of bike often ask about.', g_ideas: 'Ideas to explore', g_open: 'See items', g_reset: 'Change vehicle', cont: 'Continue', scooter: 'Scooter', motorcycle: 'Motorcycle',
@@ -62,6 +64,7 @@ const hi: Dict = {
   sample: 'सैंपल', sample_note: 'सैंपल कैटलॉग — स्टॉक की पुष्टि दुकान करेगी।', price_enquiry: 'दाम पूछें', fit_note: 'अपने वाहन पर फ़िट होगा या नहीं, दुकान से पुष्टि करें।',
   rp_ready: 'तैयार…', rp_go: 'लाइट्स आउट · चलो!', rp_eyebrow: 'पिट स्टॉप · 60 सेकंड', rp_title: 'हमारे साथ आपकी राइड कैसी रही?', rp_sub: 'दून के दूसरे राइडर्स को बताएँ कैसा रहा — अच्छा भी, कमी भी। सच्चाई सबसे बढ़िया है।', rp_how: 'कैसे काम करता है', rp_p1: 'लगभग एक मिनट', rp_p2: 'आपके अपने शब्द', rp_p3: 'स्टार आप चुनेंगे', rp_cta: 'मेरा रिव्यू शुरू करें', rp_later: 'बाद में',
   ignite: 'अपनी राइड स्टार्ट करें', replay: 'इंट्रो दोबारा देखें', sound_on: 'आवाज़ चालू', sound_off: 'आवाज़ बंद', tap_skip: 'स्किप करने के लिए कहीं भी टैप करें',
+  ask_wa: 'WhatsApp पर पूछें', ask_short: 'पूछें', call_us: 'दुकान पर कॉल करें', see_products: 'प्रोडक्ट्स देखें', simple_sub: 'गांधी रोड पर बाइक एक्सेसरीज़, फ़िटिंग और रिपेयर। WhatsApp पर कुछ भी पूछें या दुकान पर आएँ।',
   hero_eyebrow: 'गांधी रोड · तहसील चौक · देहरादून', hero_cta_build: 'अपनी राइड बनाएँ', hero_cta_garage: 'मेरा गैराज खोलें',
   quick_title: 'आपका डिजिटल गैराज', q_garage: 'मेरा गैराज', q_garage_d: 'बाइक चुनें, आइडिया देखें', q_build: 'राइड बनाएँ', q_build_d: 'सीट, लाइट, गार्ड आज़माएँ', q_quote: 'कोटेशन लें', q_quote_d: 'WhatsApp पर लिस्ट भेजें', q_review: 'रिव्यू दें', q_review_d: 'लगभग एक मिनट',
   cats_title: 'हम किसमें मदद कर सकते हैं', cats_sub: 'प्रस्तावित सेक्शन — दुकान को बताएँ आपको क्या चाहिए।', all_products: 'सभी प्रोडक्ट्स',
@@ -69,7 +72,7 @@ const hi: Dict = {
   review_title: 'हाल ही में आए थे?', review_sub: 'दूसरे राइडर्स को बताएँ अनुभव कैसा रहा। सच्चाई सबसे अच्छी है।', review_cta: 'जल्दी से रिव्यू लिखें',
   visit_title: 'दुकान तक पहुँचें', directions: 'रास्ता देखें', open_maps: 'Google Maps में खोलें', call: 'कॉल', whatsapp: 'WhatsApp', hours: 'समय', hours_tbc: 'समय अभी लिस्ट नहीं है — आने से पहले Google Maps देख लें।',
   your_ride: 'आपकी राइड', set_ride: 'अपनी राइड चुनें', change: 'बदलें',
-  products_title: 'पार्ट्स और एक्सेसरीज़', products_sub: 'कोटेशन लिस्ट में जोड़ने के लिए + दबाएँ। दाम दुकान बताएगी।', in_quote: 'लिस्ट में', add_quote: 'लिस्ट में जोड़ें', ideas_for: 'आइडिया:', all: 'सभी', service: 'सर्विस',
+  products_title: 'पार्ट्स और एक्सेसरीज़', products_sub: 'दाम और स्टॉक जानने के लिए “पूछें” दबाएँ — WhatsApp पर।', in_quote: 'लिस्ट में', add_quote: 'लिस्ट में जोड़ें', ideas_for: 'आइडिया:', all: 'सभी', service: 'सर्विस',
   g_brand: 'आप कौन-सी कंपनी की बाइक चलाते हैं?', g_brand_sub: 'एक चुनें — बाद में बदल सकते हैं।', g_model: 'कौन-सा मॉडल?', g_model_sub: 'अपना चुनें — या नीचे टाइप करें।', g_type: 'लिस्ट में नहीं? टाइप करें।', g_model_ph: 'जैसे Pulsar 220F', g_other_ph: 'कंपनी और मॉडल, जैसे Jawa 42',
   g_ready: 'आपका गैराज', g_ready_sub: 'ऐसी बाइक वाले राइडर्स अक्सर इनके बारे में पूछते हैं।', g_ideas: 'देखने लायक आइडिया', g_open: 'आइटम देखें', g_reset: 'वाहन बदलें', cont: 'आगे बढ़ें', scooter: 'स्कूटर', motorcycle: 'मोटरसाइकिल',
   b_title: 'अपनी राइड बनाएँ', b_sub: 'सैंपल बाइक पर पार्ट्स आज़माएँ। हेडलाइट पर टैप करके जलाएँ।', b_paint: 'रंग', b_save: 'विशलिस्ट में सेव करें', b_saved: 'सेव हो गया!', b_send: 'इसका कोटेशन लें', b_wishlist: 'आपकी विशलिस्ट', b_empty: 'अभी कुछ सेव नहीं है।', b_remove: 'हटाएँ', b_load: 'खोलें', b_reset: 'रीसेट', b_illustration: 'चित्र — आपकी बाइक अलग दिखेगी।', b_parts: 'पार्ट्स',
@@ -101,6 +104,7 @@ const hinglish: Dict = {
   sample_note: 'Sample catalogue — stock shop confirm karegi.', price_enquiry: 'Price poochho', fit_note: 'Apni gaadi pe fit hoga ya nahi, shop se confirm karo.',
   rp_ready: 'Ready…', rp_go: 'Lights out · Chalo!', rp_title: 'Humare saath ride kaisi rahi?', rp_sub: 'Doon ke dusre riders ko batao kaisa raha — achha bhi, kami bhi. Honest best hai.', rp_p1: 'Bas ek minute', rp_p2: 'Apne words mein', rp_p3: 'Stars aap chunoge', rp_cta: 'Review shuru karo', rp_later: 'Baad mein',
   ignite: 'Ride start karo', tap_skip: 'Skip karne ke liye kahin bhi tap karo',
+  ask_wa: 'WhatsApp pe poochho', ask_short: 'Poochho', call_us: 'Shop ko call karo', see_products: 'Products dekho', simple_sub: 'Gandhi Road pe bike accessories, fitting aur repair. WhatsApp pe kuch bhi poochho ya shop pe aao.',
   hero_cta_build: 'Apni ride banao', hero_cta_garage: 'Mera garage kholo',
   quick_title: 'Aapka digital garage', q_garage: 'Mera Garage', q_garage_d: 'Bike chuno, ideas dekho', q_build: 'Ride Banao', q_build_d: 'Seat, light, guard try karo', q_quote: 'Quote lo', q_quote_d: 'WhatsApp pe list bhejo', q_review: 'Review do', q_review_d: 'Bas ek minute',
   cats_title: 'Kis cheez mein help chahiye', cats_sub: 'Proposed sections — shop ko batao kya chahiye.',
@@ -108,7 +112,7 @@ const hinglish: Dict = {
   review_title: 'Haal hi mein aaye the?', review_sub: 'Dusre riders ko batao kaisa raha. Honest best hai.', review_cta: 'Jaldi se review likho',
   visit_title: 'Shop tak pahuncho', directions: 'Raasta dekho', open_maps: 'Google Maps mein kholo', hours: 'Timing', hours_tbc: 'Timing abhi listed nahi — aane se pehle Google Maps check kar lo.',
   your_ride: 'Aapki ride', set_ride: 'Apni ride set karo', change: 'Badlo',
-  products_title: 'Parts & accessories', products_sub: 'Quote list mein add karne ke liye + dabao. Price shop batayegi.', in_quote: 'List mein', add_quote: 'List mein daalo', ideas_for: 'Ideas:',
+  products_title: 'Parts & accessories', products_sub: 'Price aur stock ke liye Poochho dabao — WhatsApp pe.', in_quote: 'List mein', add_quote: 'List mein daalo', ideas_for: 'Ideas:',
   g_brand: 'Kaunsi company ki bike chalate ho?', g_brand_sub: 'Ek chuno — baad mein badal sakte ho.', g_model: 'Kaunsa model?', g_model_sub: 'Apna chuno — ya neeche type karo.', g_type: 'List mein nahi? Type karo.', g_model_ph: 'jaise Pulsar 220F', g_other_ph: 'Company aur model, jaise Jawa 42',
   g_ready: 'Aapka garage', g_ready_sub: 'Aisi bike wale riders aksar ye poochte hain.', g_ideas: 'Explore karne layak ideas', g_open: 'Items dekho', g_reset: 'Gaadi badlo', cont: 'Aage chalo',
   b_title: 'Apni ride banao', b_sub: 'Sample bike pe parts try karo. Headlight pe tap karke jalao.', b_save: 'Wishlist mein save karo', b_saved: 'Save ho gaya!', b_send: 'Iska quote lo', b_wishlist: 'Aapki wishlist', b_empty: 'Abhi kuch save nahi.', b_remove: 'Hatao', b_load: 'Kholo', b_illustration: 'Illustration — aapki bike alag dikhegi.',

@@ -20,7 +20,7 @@ export function Wordmark({ big }: { big?: boolean }) {
       <div className="leading-[.86]">
         <div className="h-display text-[54px] italic text-snow sm:text-[76px]">Doon Auto</div>
         <div className="mt-1 flex items-center gap-3">
-          <span className="stripes h-2 w-16 skew-x-[-20deg] sm:w-24" />
+          <span className="h-2 w-16 skew-x-[-20deg] bg-orange sm:w-24" />
           <span className="h-display text-[26px] italic tracking-[.32em] text-orange sm:text-[34px]">Service</span>
         </div>
       </div>

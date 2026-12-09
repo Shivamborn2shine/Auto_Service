@@ -10,10 +10,6 @@ import { session } from '../lib/storage';
 import { useI18n } from '../i18n/I18n';
 
 const Products = lazy(() => import('../features/Products'));
-const Garage = lazy(() => import('../features/Garage'));
-const Build = lazy(() => import('../features/Build'));
-const Quote = lazy(() => import('../features/Quote'));
-const Gallery = lazy(() => import('../features/Gallery'));
 const Review = lazy(() => import('../features/Review'));
 const Visit = lazy(() => import('../features/Visit'));
 const Privacy = lazy(() => import('../features/Privacy'));
@@ -30,7 +26,7 @@ function NotFound() {
 }
 
 /** Focused flows hide the bottom nav and footer so the rider sees one thing at a time. */
-const FOCUS = ['/review', '/garage', '/build', '/quote'];
+const FOCUS = ['/review'];
 
 export default function App() {
   const loc = useLocation();
@@ -50,15 +46,11 @@ export default function App() {
     <div className="min-h-dvh">
       <AnimatePresence>{intro && <Intro onDone={done} />}</AnimatePresence>
       <Header />
-      <main id="main" className={focus ? '' : 'pb-24 lg:pb-10'}>
+      <main id="main" className={focus ? '' : 'pb-24 md:pb-10'}>
         <Suspense fallback={<div className="mx-auto max-w-5xl px-4 py-10"><div className="h-40 animate-pulse rounded-2xl bg-graphite-2" /></div>}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/products" element={<Products />} />
-            <Route path="/garage" element={<Garage />} />
-            <Route path="/build" element={<Build />} />
-            <Route path="/quote" element={<Quote />} />
-            <Route path="/gallery" element={<Gallery />} />
             <Route path="/review" element={<Review />} />
             <Route path="/visit" element={<Visit />} />
             <Route path="/privacy" element={<Privacy />} />

@@ -1,8 +1,7 @@
 import { Link, NavLink } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ClipboardList, Home, MapPin, MessageSquareText, Package } from 'lucide-react';
+import { Home, MapPin, MessageSquareText, Package, Phone } from 'lucide-react';
 import { LANGS, useI18n } from '../i18n/I18n';
-import { useRide } from '../lib/ride';
 import { business } from '../data/business';
 import { useEffect, useRef, useState } from 'react';
 import { Mark, Wordmark } from './Brand';
@@ -22,16 +21,13 @@ export function LangSwitch({ compact }: { compact?: boolean }) {
   );
 }
 
-function QuoteButton() {
-  const { quote, pulse } = useRide();
+function CallButton() {
   const { t } = useI18n();
+  if (!business.phone) return null;
   return (
-    <Link to="/quote" aria-label={`${t('nav_quote')}: ${quote.length}`} className="relative grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-graphite-3 bg-graphite-2 tap">
-      <motion.span key={pulse} initial={{ scale: pulse ? 1.35 : 1 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 400, damping: 12 }}>
-        <ClipboardList className="h-[18px] w-[18px]" />
-      </motion.span>
-      {quote.length > 0 && <span className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-orange px-1 text-[11px] font-extrabold text-carbon">{quote.length}</span>}
-    </Link>
+    <a href={`tel:${business.phone}`} aria-label={t('call_us')} className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-orange text-carbon tap">
+      <Phone className="h-[18px] w-[18px]" />
+    </a>
   );
 }
 
@@ -43,13 +39,13 @@ export function Header() {
     const on = () => { cancelAnimationFrame(raf.current); raf.current = requestAnimationFrame(() => setScrolled(window.scrollY > 8)); };
     window.addEventListener('scroll', on, { passive: true }); return () => window.removeEventListener('scroll', on);
   }, []);
-  const links: [string, string][] = [['/', t('nav_home')], ['/products', t('nav_products')], ['/garage', t('nav_garage')], ['/build', t('nav_build')], ['/gallery', t('nav_gallery')], ['/review', t('nav_review')], ['/visit', t('nav_visit')]];
+  const links: [string, string][] = [['/', t('nav_home')], ['/products', t('nav_products')], ['/review', t('nav_review')], ['/visit', t('nav_visit')]];
   return (
     <header className={`sticky top-0 z-40 transition-colors ${scrolled ? 'border-b border-white/5 bg-carbon/90 backdrop-blur' : 'bg-carbon'}`}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-graphite focus:px-3 focus:py-2">Skip to content</a>
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:h-16">
         <Wordmark />
-        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-0.5 md:flex" aria-label="Main">
           {links.map(([to, label]) => (
             <NavLink key={to} to={to} end className={({ isActive }) => `rounded-lg px-3 py-2 text-sm font-bold uppercase tracking-wide ${isActive ? 'bg-orange/15 text-orange' : 'text-silver hover:text-snow'}`}>{label}</NavLink>
           ))}
@@ -57,7 +53,7 @@ export function Header() {
         <div className="flex shrink-0 items-center gap-1.5">
           <div className="hidden sm:block"><LangSwitch /></div>
           <div className="sm:hidden"><LangSwitch compact /></div>
-          <QuoteButton />
+          <CallButton />
         </div>
       </div>
       <div className="h-[2px] w-full bg-gradient-to-r from-orange via-orange/50 to-transparent" aria-hidden />
@@ -74,7 +70,7 @@ export function BottomNav() {
     { to: '/visit', label: t('nav_visit'), Icon: MapPin },
   ];
   return (
-    <nav aria-label="Bottom" className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-white/[.07] bg-[#0C0D10]/95 backdrop-blur lg:hidden">
+    <nav aria-label="Bottom" className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-white/[.07] bg-[#0C0D10]/95 backdrop-blur md:hidden">
       <ul className="mx-auto grid max-w-md grid-cols-4 px-2 pt-1">
         {items.map(({ to, label, Icon, hot }) => (
           <li key={to}>
@@ -99,7 +95,7 @@ export function BottomNav() {
 export function Footer() {
   const { t, lang } = useI18n();
   return (
-    <footer className="carbon border-t border-white/5 pb-28 lg:pb-0">
+    <footer className="carbon border-t border-white/5 pb-28 md:pb-0">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 py-10 text-center text-sm text-steel">
         <Mark className="h-14 w-14" />
         <div className="h-display text-xl italic text-snow">Doon Auto <span className="text-orange">Service</span></div>
