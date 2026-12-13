@@ -6,6 +6,7 @@ import { categories, type CatId } from '../data/catalogue';
 import { tx, type Lang } from '../data/types';
 import type { ReviewInput } from '../lib/composeReview';
 import { generateReview, type Draft } from '../lib/reviewApi';
+import { fingerprint, isUsed, markUsed } from '../lib/reviewMemory';
 import { business } from '../data/business';
 import { copyNow, startGoogleReview } from '../lib/googleReview';
 import { Breathe, Progress, Q, Seg, slide } from '../components/Flow';
@@ -42,11 +43,15 @@ export default function Review() {
 
   const input: ReviewInput = { vehicle: '', cats, mood: 'good', good: [], bad: [], highlights: [], note: '', lang: rLang, length };
   const reqRef = useRef(0);
+  // Never repeat: skip anything this phone already submitted, or already showed in this session.
+  const shown = useRef(new Set<string>());
+  const isTaken = (t: string) => shown.current.has(fingerprint(t)) || isUsed(t);
   const write = async (s: number) => {
     const id = ++reqRef.current; setBusy(true); setCopied(false);
-    const d = await generateReview(input, s);
+    const d = await generateReview(input, s, isTaken);
     if (id !== reqRef.current) return;
-    setDraft(d); setText(d.text); setSeed(s); setBusy(false);
+    shown.current.add(fingerprint(d.text));
+    setDraft(d); setText(d.text); setSeed(d.seed); setBusy(false);
   };
   useEffect(() => { if (step === 'ready') void write(seed); }, [step, rLang, length]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -96,7 +101,7 @@ export default function Review() {
       <div className="pb-safe fixed inset-x-0 bottom-0 z-40 bg-gradient-to-t from-carbon via-carbon/95 to-carbon/0 px-4 pt-6">
         <div className="mx-auto max-w-md pb-3">
           {step === 'ready' ? (
-            <Breathe on={!busy && !!text} onClick={() => { startGoogleReview(text); setCopied(true); }} disabled={busy || !text}>
+            <Breathe on={!busy && !!text} onClick={() => { markUsed(text); startGoogleReview(text); setCopied(true); }} disabled={busy || !text}>
               {copied ? <><Check className="h-5 w-5" />{t('copied')}</> : <><GoogleG />{t('copy_open')}</>}
             </Breathe>
           ) : (
@@ -146,7 +151,7 @@ function DraftCard({ draft, text, setText, busy, onRegen }: { draft: Draft | nul
         <span className="w-px bg-graphite-3" />
         <button onClick={() => setEdit((e) => !e)} className="flex flex-1 items-center justify-center gap-1.5 py-3 text-[13px] font-bold">{edit ? <><Check className="h-4 w-4" />{t('done')}</> : <><Pencil className="h-4 w-4" />{t('edit')}</>}</button>
         <span className="w-px bg-graphite-3" />
-        <button onClick={() => { if (copyNow(text)) setC(true); else navigator.clipboard?.writeText(text).then(() => setC(true), () => {}); }} className="flex flex-1 items-center justify-center gap-1.5 py-3 text-[13px] font-bold">
+        <button onClick={() => { markUsed(text); if (copyNow(text)) setC(true); else navigator.clipboard?.writeText(text).then(() => setC(true), () => {}); }} className="flex flex-1 items-center justify-center gap-1.5 py-3 text-[13px] font-bold">
           {c ? <><Check className="h-4 w-4 text-ok" />{t('copied')}</> : <><Copy className="h-4 w-4" />{t('copy')}</>}
         </button>
       </div>

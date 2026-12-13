@@ -36,6 +36,15 @@ Header: logo, language switch, call button. Bottom nav: Home · Products · Revi
 Removed for simplicity (still in git history, commit `12e94be`, if ever wanted back): My Garage,
 Build Your Ride configurator + wishlist, quote list, gallery / before-after slider.
 
+### Every review is different
+- The draft writer has many equivalent wordings per language (openers, ways to name the work, sentence
+  order, optional location / closing line), giving roughly 1,000–75,000 distinct drafts for the same picks.
+- The phone remembers short fingerprints (not the text) of every review it submitted or copied
+  (`src/lib/reviewMemory.ts`, last 300). A new draft or "New version" skips any wording already used or
+  already shown in that session, so a rider never gets the same review twice.
+- Across different phones, repeats are very unlikely given the number of wordings; a hard cross-phone
+  guarantee would need a server-side store (next milestone, alongside QR analytics).
+
 ### Honesty rules (carried over from Hunger Hub)
 - Review chips are the customer's own first-person statements; the composer and the AI prompt never add
   claims, prices, fitment, or intent to return/recommend unless chosen. Negatives are always kept.

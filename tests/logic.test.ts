@@ -117,3 +117,38 @@ describe('i18n', () => {
   });
   it('bad chips never sound positive', () => { for (const c of BAD) expect(c.say.en.join(' ')).not.toMatch(/great|amazing|loved/i); });
 });
+
+import { fingerprint } from '../src/lib/reviewMemory';
+import { uniqueLocal } from '../src/lib/reviewApi';
+describe('two-screen review variety', () => {
+  const got = (cats: ReviewInput['cats'], lang: ReviewInput['lang'] = 'en', length: ReviewInput['length'] = 'short'): ReviewInput =>
+    ({ ...base, cats, mood: 'good', lang, length });
+  it('gives many different wordings for the very same picks', () => {
+    for (const lang of ['en', 'hinglish', 'hi'] as const) {
+      const texts = Array.from({ length: 300 }, (_, s) => composeReview(got(['repair'], lang), s));
+      expect(new Set(texts.map(fingerprint)).size).toBeGreaterThan(lang === 'en' ? 200 : 120);
+    }
+  });
+  it('always names the work and the shop, never invents praise, prices or intent', () => {
+    for (let s = 0; s < 200; s++) {
+      const t = composeReview(got(['lighting', 'repair'], 'en', s % 2 ? 'short' : 'detailed'), s);
+      expect(t).toContain('Doon Auto Service'); expect(t).toMatch(/light/i); expect(t).toMatch(/servic|repair/i);
+      expect(t).not.toMatch(/come back|recommend|₹|cheap|best|amazing|fits/i);
+      expect(t.match(/good (experience|visit)/gi)?.length ?? 0).toBeLessThan(2);
+    }
+  });
+  it('never returns a wording that was already used', () => {
+    const input = got(['lighting']);
+    const taken = new Set<string>();
+    for (let n = 0; n < 150; n++) {
+      const { text } = uniqueLocal(input, 42, (t) => taken.has(fingerprint(t)));
+      expect(taken.has(fingerprint(text))).toBe(false);
+      taken.add(fingerprint(text));
+    }
+    expect(taken.size).toBe(150);
+  });
+  it('fingerprints ignore case, spacing and punctuation', () => {
+    expect(fingerprint('Good experience at Doon Auto Service.')).toBe(fingerprint('good  experience at doon auto service!'));
+    expect(fingerprint('Got lighting done.')).not.toBe(fingerprint('Got servicing done.'));
+  });
+});
