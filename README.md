@@ -87,3 +87,7 @@ All in `src/data/business.ts` unless noted. Empty = hidden/disabled in the UI.
 - SVG art uses **solid fills only** (shared gradient IDs render black on iOS Safari/Brave).
 - Horizontal rails use plain overflow scroll — no scroll-snap, no per-card animations (iOS swipe stickiness).
 - `color-scheme: dark` + `darkreader-lock` keep forced dark modes from re-tinting the theme.
+
+## OneScan360 merchant core
+
+Since 2026-12-25 this site runs on the shared OneScan360 core (`src/core/`). Everything specific to this business is in `merchants/doon-auto/`, which is the default merchant (`package.json → onescan360.merchant`). No Vercel env change is needed. `merchants/demo-salon/` is a fictional test fixture and is never deployed. To update the core, see [CORE.md](CORE.md). The synced template commit is in `CORE-VERSION`.

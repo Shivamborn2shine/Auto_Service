@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { composeReview, hasSubstance, type ReviewInput } from '../src/lib/composeReview';
-import { askLink, askText, waLink } from '../src/lib/quote';
-import { categories, items, itemById } from '../src/data/catalogue';
-import { PARTS, SHOWCASE, STOCK, buildItems, isValidBuild } from '../src/data/build';
-import { ALL_CHIPS, BAD } from '../src/data/reviewChips';
-import { business, googleReviewUrl } from '../src/data/business';
-import { androidIntent, googleAppIntent, iosAppUrl, hasDirectReview, searchTarget } from '../src/lib/googleReview';
-import { dict, enDict } from '../src/i18n/strings';
+import { composeReview, hasSubstance, type ReviewInput } from '../merchants/doon-auto/lib/composeReview';
+import { askLink, askText, waLink } from '../merchants/doon-auto/lib/quote';
+import { categories, items, itemById } from '../merchants/doon-auto/data/catalogue';
+import { PARTS, SHOWCASE, STOCK, buildItems, isValidBuild } from '../merchants/doon-auto/data/build';
+import { ALL_CHIPS, BAD } from '../merchants/doon-auto/data/reviewChips';
+import { business, googleReviewUrl } from '../merchants/doon-auto/data/business';
+import { androidIntent, googleAppIntent, iosAppUrl, hasDirectReview, searchTarget } from '../merchants/doon-auto/lib/googleReview';
+import { dict, enDict } from '../merchants/doon-auto/i18n/strings';
 
 const base: ReviewInput = { vehicle: '', cats: [], mood: null, good: [], bad: [], highlights: [], note: '', lang: 'en', length: 'short' };
 
@@ -118,8 +118,8 @@ describe('i18n', () => {
   it('bad chips never sound positive', () => { for (const c of BAD) expect(c.say.en.join(' ')).not.toMatch(/great|amazing|loved/i); });
 });
 
-import { fingerprint } from '../src/lib/reviewMemory';
-import { uniqueLocal } from '../src/lib/reviewApi';
+import { fingerprint } from '../merchants/doon-auto/lib/reviewMemory';
+import { uniqueLocal } from '../merchants/doon-auto/lib/reviewApi';
 describe('two-screen review variety', () => {
   const got = (cats: ReviewInput['cats'], lang: ReviewInput['lang'] = 'en', length: ReviewInput['length'] = 'short'): ReviewInput =>
     ({ ...base, cats, mood: 'good', lang, length });

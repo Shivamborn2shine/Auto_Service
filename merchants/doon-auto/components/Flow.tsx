@@ -1,13 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 
-/* Shared building blocks for the calm, one-question-per-screen flows (Review, My Garage). */
-
-export const slide = {
-  enter: (d: number) => ({ x: d > 0 ? '100%' : '-30%', opacity: d > 0 ? 1 : 0 }),
-  center: { x: 0, opacity: 1 },
-  exit: (d: number) => ({ x: d > 0 ? '-30%' : '100%', opacity: d > 0 ? 0 : 1 }),
-};
+export {slide} from '../../../src/core/Flow';
 
 export function Progress({ i, n, onBack }: { i: number; n: number; onBack: () => void }) {
   return (

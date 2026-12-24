@@ -15,8 +15,7 @@ import type { Key } from '../i18n/strings';
 
 /**
  * Shortest review flow for a simple shop: 1. what you got done / bought → 2. the draft, ready to post on Google.
- * At least one pick is required. The mood is a fixed "good" (no praise or criticism is asked for, so the draft
- * only states what was done); the rider can edit it and still chooses the stars on Google.
+ * At least one pick is required. No mood is inferred from selecting work.
  */
 const STEPS = ['got', 'ready'] as const;
 type Step = (typeof STEPS)[number];
@@ -41,7 +40,7 @@ export default function Review() {
   const next = () => go(i + 1);
   const tog = <T extends string,>(set: React.Dispatch<React.SetStateAction<T[]>>) => (id: T) => set((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
 
-  const input: ReviewInput = { vehicle: '', cats, mood: 'good', good: [], bad: [], highlights: [], note: '', lang: rLang, length };
+  const input: ReviewInput = { vehicle: '', cats, mood: null, good: [], bad: [], highlights: [], note: '', lang: rLang, length };
   const reqRef = useRef(0);
   // Never repeat: skip anything this phone already submitted, or already showed in this session.
   const shown = useRef(new Set<string>());
@@ -117,7 +116,7 @@ function DraftCard({ draft, text, setText, busy, onRegen }: { draft: Draft | nul
   const { t } = useI18n();
   const [edit, setEdit] = useState(false);
   const [c, setC] = useState(false);
-  useEffect(() => setEdit(false), [draft]);
+  useEffect(() => setEdit(draft?.text === ''), [draft]);
   return (
     <div className="relative mt-4 overflow-hidden rounded-2xl border border-orange/25 bg-graphite-2 shadow-glow">
       <div className="flex items-center justify-between px-4 pt-3.5">

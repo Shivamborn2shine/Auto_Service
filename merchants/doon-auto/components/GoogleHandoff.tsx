@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from 'react';
+import {useHandoff} from '../../../src/core/useHandoff';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ExternalLink, Map, X } from 'lucide-react';
 import { handoffStore, hasDirectReview, launchGoogleMaps, openGoogleSearchReview, platform } from '../lib/googleReview';
@@ -11,12 +11,7 @@ const GoogleG = () => (
 /** Bottom sheet shown when we hand the rider to Google Maps: confirms the copy and shows the taps to post. */
 export function GoogleHandoff() {
   const { t } = useI18n();
-  const st = useSyncExternalStore(handoffStore.subscribe, handoffStore.get);
-  useEffect(() => {
-    if (!st.open) return;
-    const k = (e: KeyboardEvent) => e.key === 'Escape' && handoffStore.close();
-    window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k);
-  }, [st.open]);
+  const st = useHandoff(handoffStore);
   const direct = hasDirectReview();
   const steps = platform() === 'android' ? [t('gh_app1'), t('gh_s2_search'), t('gh_s3')] // Google app on Android
     : direct ? [t('gh_s1'), t('gh_s2'), t('gh_s3')] : [t('gh_s1_search'), t('gh_s2_search'), t('gh_s3')];

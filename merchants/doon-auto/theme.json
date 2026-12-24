@@ -1,0 +1,50 @@
+{
+  "theme": {
+    "colors": {
+      "carbon": "rgb(var(--carbon) / <alpha-value>)",
+      "graphite": {
+        "2": "rgb(var(--graphite-2) / <alpha-value>)",
+        "3": "rgb(var(--graphite-3) / <alpha-value>)",
+        "DEFAULT": "rgb(var(--graphite) / <alpha-value>)"
+      },
+      "orange": {
+        "DEFAULT": "rgb(var(--orange) / <alpha-value>)",
+        "deep": "rgb(var(--orange-deep) / <alpha-value>)",
+        "soft": "rgb(var(--orange-soft) / 0.13333333333333333)"
+      },
+      "silver": "rgb(var(--silver) / <alpha-value>)",
+      "steel": "rgb(var(--steel) / <alpha-value>)",
+      "snow": "rgb(var(--snow) / <alpha-value>)",
+      "ok": "rgb(var(--ok) / <alpha-value>)",
+      "focus": "rgb(var(--focus) / <alpha-value>)"
+    },
+    "fontFamily": {
+      "display": [
+        "var(--font-display)"
+      ],
+      "sans": [
+        "var(--font-sans)"
+      ]
+    },
+    "boxShadow": {
+      "card": "0 1px 0 rgba(255,255,255,.04) inset, 0 12px 30px -14px rgba(0,0,0,.8)",
+      "glow": "0 10px 30px -8px rgba(255,92,0,.55)"
+    }
+  },
+  "tokens": {
+    "carbon": "16 17 20",
+    "graphite-2": "26 28 32",
+    "graphite-3": "58 63 70",
+    "graphite": "41 45 50",
+    "orange": "255 92 0",
+    "orange-deep": "217 78 0",
+    "orange-soft": "255 92 0",
+    "silver": "195 200 206",
+    "steel": "138 144 153",
+    "snow": "247 247 247",
+    "ok": "61 220 132",
+    "focus": "89 183 255",
+    "font-display": "\"Saira Condensed\", \"Barlow Condensed\", Impact, sans-serif",
+    "font-sans": "Barlow, \"Noto Sans Devanagari\", system-ui, sans-serif"
+  }
+}
